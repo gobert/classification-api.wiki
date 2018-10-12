@@ -13,17 +13,3 @@ I divided the code in 3 models:
 
 ## Other software design
 - **MPC**: the code is divided and grouped according to the Model-View-Controller design pattern. Here we only have a JSOn-API (no HTML, no Javascript), so I named the views `presenters`.
-
-# Tests
-Publishing a new message in the queue:
-```
-mosquitto_pub -t new_prediction -m '{"algorithm": {"name": "DeevioNet","version": "1.0"},"status":"complete","imagePath":"20180907/1536311270718.jpg","imageId":"1536311270718","output":[{"bbox":[1008.8831787109375,280.6226501464844,1110.0245361328125,380.72021484375],"probability":0.9725130796432495,"label":"nail","result":"good"} ]}'
-```
-Get weak predictions
-```
-http://localhost:5000/v1/predictions/weak
-```
-Get last prediction for an imageId
-```
-http://localhost:5000/v1/predictions/1536311270718
-```
